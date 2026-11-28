@@ -1,0 +1,23 @@
+# segredos/ excepto .gitkeep
+segredos/*
+!segredos/.gitkeep
+
+# copias/ excepto .gitkeep
+copias/*
+!copias/.gitkeep
+
+# Ficheros del so
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+
+# Editores e IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
