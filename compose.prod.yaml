@@ -17,6 +17,25 @@ services:
           cpus: "0.5"
           memory: 256M
 
+  phpmyadmin:
+    environment:
+      PMA_HOST: ${BD_HOST_PROD}
+    depends_on: !reset []
+    networks: !override
+      - front
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  copia:
+    image: mariadb:10.11
+    environment:
+      BD_HOST: ${BD_HOST_PROD}
+    depends_on: !reset []
+    networks: !override
+      - front
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
 secrets:
   bd_password:
     file: ./segredos/bd_password_prod.txt
